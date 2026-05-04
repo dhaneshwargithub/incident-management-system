@@ -1,0 +1,72 @@
+[
+  {
+    "component_id": "DB_MASTER_01",
+    "component_type": "RDBMS",
+    "error_message": "Connection refused: PostgreSQL primary at 10.0.1.10:5432",
+    "severity": "P0",
+    "metadata": { "host": "pg-master.internal", "port": 5432, "database": "production" }
+  },
+  {
+    "component_id": "DB_REPLICA_02",
+    "component_type": "RDBMS",
+    "error_message": "Replication lag exceeded 30s — replica is behind WAL position 0/A2F0000",
+    "severity": "P1",
+    "metadata": { "host": "pg-replica-02.internal", "port": 5432, "replication_lag_ms": 31200 }
+  },
+  {
+    "component_id": "CACHE_CLUSTER_01",
+    "component_type": "CACHE",
+    "error_message": "Connection pool exhausted — all 512 slots in use",
+    "severity": "P1",
+    "metadata": { "host": "redis-cluster.internal", "port": 6379, "connected_clients": 512 }
+  },
+  {
+    "component_id": "CACHE_CLUSTER_02",
+    "component_type": "CACHE",
+    "error_message": "CLUSTERDOWN: the cluster is down — hash slot migration in progress",
+    "severity": "P2",
+    "metadata": { "host": "redis-cluster-02.internal", "port": 6380 }
+  },
+  {
+    "component_id": "API_GATEWAY_01",
+    "component_type": "API",
+    "error_message": "504 Gateway Timeout: upstream /api/v2/users took 32.1s",
+    "severity": "P2",
+    "metadata": { "host": "api-gw.internal", "port": 443, "upstream_latency_ms": 32100 }
+  },
+  {
+    "component_id": "API_GATEWAY_01",
+    "component_type": "API",
+    "error_message": "503 Service Unavailable: circuit breaker OPEN for payments-service",
+    "severity": "P1",
+    "metadata": { "host": "api-gw.internal", "port": 443, "circuit_state": "OPEN" }
+  },
+  {
+    "component_id": "MSG_QUEUE_01",
+    "component_type": "QUEUE",
+    "error_message": "Consumer lag exceeded 50,000 messages on topic events.payments",
+    "severity": "P2",
+    "metadata": { "host": "kafka-broker-01.internal", "port": 9092, "consumer_lag": 50230 }
+  },
+  {
+    "component_id": "NOSQL_CLUSTER_01",
+    "component_type": "NOSQL",
+    "error_message": "MongoServerError: not primary and secondaryOk=false — election in progress",
+    "severity": "P1",
+    "metadata": { "host": "mongo-rs0.internal", "port": 27017, "replica_set": "rs0" }
+  },
+  {
+    "component_id": "MCP_HOST_01",
+    "component_type": "MCP",
+    "error_message": "MCP health check failed: host unreachable at 10.0.5.10 — ICMP timeout",
+    "severity": "P1",
+    "metadata": { "host": "mcp-host-01.internal", "port": 8443, "region": "us-east-1" }
+  },
+  {
+    "component_id": "MCP_HOST_02",
+    "component_type": "MCP",
+    "error_message": "TLS handshake timeout connecting to MCP control plane — certificate expired",
+    "severity": "P0",
+    "metadata": { "host": "mcp-host-02.internal", "port": 8443, "cert_expiry": "2024-01-14T00:00:00Z" }
+  }
+]

@@ -1,0 +1,96 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# IMS — Docker Compose
+# Orchestrates all 5 services: PostgreSQL, MongoDB, Redis, Backend, Frontend
+#
+# Usage:
+#   docker-compose up --build        # Build and start all services
+#   docker-compose up --build -d     # Detached mode
+#   docker-compose down -v           # Stop and remove volumes (clean state)
+#   docker-compose logs -f backend   # Tail backend logs
+# ──────────────────────────────────────────────────────────────────────────────
+
+services:
+  # ── PostgreSQL — Source of Truth for WorkItems and RCAs ───────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: ims-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgresql
+      POSTGRES_DB: ims_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ims_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ── MongoDB — Data Lake for raw signal audit log ─────────────────────────
+  mongodb:
+    image: mongo:7
+    container_name: ims-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ── Redis — Hot-path dashboard cache ─────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: ims-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  # ── Backend — FastAPI async processing engine ────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ims-backend
+    env_file:
+      - ./backend/.env.docker
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── Frontend — React SPA served by nginx ─────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ims-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+# ── Persistent volumes ─────────────────────────────────────────────────────
+volumes:
+  pgdata:
+    driver: local
+  mongodata:
+    driver: local

@@ -1,0 +1,37 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# IMS Backend — requirements.txt
+# Python 3.11  |  Pinned versions for reproducible builds
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Web framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+
+# Data validation
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# PostgreSQL (async)
+sqlalchemy==2.0.36
+asyncpg==0.30.0
+
+# MongoDB (async)
+motor==3.6.0
+
+# Redis (async)
+redis>=4.2.0
+
+# Rate limiting
+slowapi==0.1.9
+
+# Environment variables
+python-dotenv==1.0.1
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.24.0
+httpx==0.28.0
+anyio==4.7.0
+
+# Utilities
+typing-extensions==4.12.2

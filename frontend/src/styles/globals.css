@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Layout */
+  --sidebar-width   : 200px;
+  --topbar-height   : 52px;
+  --radius          : 8px;
+  --radius-lg       : 12px;
+
+  /* Base colors — very dark navy, almost black */
+  --bg-page         : #0a0b14;
+  --bg-panel        : #0f1020;
+  --bg-card         : #131525;
+  --bg-card-hover   : #171930;
+  --bg-input        : #1a1d30;
+  --bg-elevated     : #1e2138;
+
+  /* Borders */
+  --border-subtle   : rgba(255, 255, 255, 0.06);
+  --border-default  : rgba(255, 255, 255, 0.10);
+  --border-focus    : rgba(99, 102, 241, 0.6);
+
+  /* Text */
+  --text-primary    : #e2e4f0;
+  --text-secondary  : #6b7280;
+  --text-dim        : #374151;
+  --text-accent     : #818cf8;
+
+  /* Brand */
+  --brand           : #6366f1;
+  --brand-dim       : rgba(99, 102, 241, 0.12);
+  --brand-border    : rgba(99, 102, 241, 0.30);
+
+  /* Severity — clear, distinct, accessible */
+  --sev-p0          : #f87171;   /* Red   — Critical */
+  --sev-p0-bg       : rgba(248, 113, 113, 0.08);
+  --sev-p0-border   : rgba(248, 113, 113, 0.25);
+
+  --sev-p1          : #fb923c;   /* Orange — High */
+  --sev-p1-bg       : rgba(251, 146, 60, 0.08);
+  --sev-p1-border   : rgba(251, 146, 60, 0.25);
+
+  --sev-p2          : #fbbf24;   /* Amber — Medium */
+  --sev-p2-bg       : rgba(251, 191, 36, 0.08);
+  --sev-p2-border   : rgba(251, 191, 36, 0.20);
+
+  --sev-p3          : #34d399;   /* Emerald — Low */
+  --sev-p3-bg       : rgba(52, 211, 153, 0.08);
+  --sev-p3-border   : rgba(52, 211, 153, 0.20);
+
+  /* Status */
+  --st-open         : #f87171;
+  --st-investigating: #818cf8;
+  --st-resolved     : #38bdf8;
+  --st-closed       : #34d399;
+
+  /* Fonts */
+  --font-sans       : 'IBM Plex Sans', sans-serif;
+  --font-mono       : 'IBM Plex Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family       : var(--font-sans);
+  background        : radial-gradient(ellipse at 20% 50%, rgba(99,102,241,0.04) 0%, transparent 60%),
+                      radial-gradient(ellipse at 80% 20%, rgba(56,189,248,0.03) 0%, transparent 50%),
+                      #0a0b14;
+  color             : var(--text-primary);
+  font-size         : 14px;
+  line-height       : 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; outline: none; }
+input, select, textarea {
+  font-family       : var(--font-sans);
+  outline           : none;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background        : rgba(99, 102, 241, 0.3);
+  border-radius     : 2px;
+}
