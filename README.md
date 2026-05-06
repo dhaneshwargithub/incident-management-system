@@ -202,8 +202,8 @@ zeotap-ims/
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/zeotap-ims.git
-cd zeotap-ims
+git clone https://github.com/dhaneshwargithub/incident-management-system.git
+cd incident-management-system
 
 # Start all services (PostgreSQL, MongoDB, Redis, Backend, Frontend)
 docker-compose up --build
