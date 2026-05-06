@@ -94,24 +94,6 @@ export default function RCAForm() {
 
   const isValid = Object.keys(validation).length === 0;
 
-  const mttrPreview = useMemo(() => {
-    if (!form.incident_start || !form.incident_end) return null;
-    const start = new Date(form.incident_start);
-    const end = new Date(form.incident_end);
-    if (isNaN(start) || isNaN(end) || end <= start) return null;
-
-    const diffMs = end - start;
-    const totalSeconds = Math.floor(diffMs / 1000);
-    const hours = Math.floor(totalSeconds / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-
-    const parts = [];
-    if (hours > 0) parts.push(`${hours}h`);
-    if (minutes > 0) parts.push(`${minutes}m`);
-
-    return parts.join(' ');
-  }, [form.incident_start, form.incident_end]);
-
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -218,8 +200,6 @@ export default function RCAForm() {
               onChange={(e) => updateField('incident_end', e.target.value)}
             />
             {errors.incident_end && <div className="field-error">{errors.incident_end}</div>}
-            
-            {mttrPreview && <div className="mttr-preview">Est MTTR: {mttrPreview}</div>}
           </div>
         </div>
 
