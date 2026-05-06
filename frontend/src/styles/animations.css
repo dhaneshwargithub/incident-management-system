@@ -15,11 +15,16 @@
 
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.5; transform: scale(0.8); }
+  50%       { opacity: 0.4; transform: scale(0.85); }
+}
+
+@keyframes subtle-lift {
+  from { transform: translateY(0); box-shadow: var(--shadow-sm); }
+  to   { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 }
 
 .animate-fade-up {
-  animation: fade-up 0.4s ease forwards;
+  animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   opacity: 0;
 }
 .animate-fade-up:nth-child(1) { animation-delay: 0.05s; }
